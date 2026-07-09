@@ -6,27 +6,33 @@ import FadeInView from "./fade-in-view";
 const images = [
   {
     label: "Wedding Decor",
-    gradient: "from-rose-400/30 to-amber-400/30",
+    src: "https://images.unsplash.com/photo-1519741497674-611481863540?w=800&h=600&fit=crop&auto=format",
+    alt: "Cinematic wedding reception with elegant table settings",
   },
   {
     label: "Interior Design",
-    gradient: "from-blue-400/30 to-teal-400/30",
+    src: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&h=600&fit=crop&auto=format",
+    alt: "Modern luxury living room interior design",
   },
   {
     label: "Event Setup",
-    gradient: "from-purple-400/30 to-pink-400/30",
+    src: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&h=600&fit=crop&auto=format",
+    alt: "Professional event setup with draped fabric and lighting",
   },
   {
     label: "Home Interiors",
-    gradient: "from-green-400/30 to-emerald-400/30",
+    src: "https://images.unsplash.com/photo-1618220179428-22790b461013?w=800&h=600&fit=crop&auto=format",
+    alt: "Elegant home interior with natural light",
   },
   {
     label: "False Ceiling",
-    gradient: "from-zinc-400/30 to-stone-400/30",
+    src: "https://images.unsplash.com/photo-1616137466211-f2f5e80a7d28?w=800&h=600&fit=crop&auto=format",
+    alt: "Modern false ceiling and architectural lighting",
   },
   {
-    label: "PVC Marble Sheets",
-    gradient: "from-orange-400/30 to-yellow-400/30",
+    label: "Premium Finishes",
+    src: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&h=600&fit=crop&auto=format",
+    alt: "Premium marble and wood finish interior",
   },
 ];
 
@@ -81,33 +87,24 @@ export default function Gallery() {
             <motion.div
               key={index}
               variants={itemVariants}
-              className={`group relative aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br ${item.gradient} border border-border cursor-pointer`}
+              className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-border cursor-pointer"
               whileHover={{ scale: 1.03, zIndex: 10 }}
               transition={{ duration: 0.3 }}
             >
-              <div className="absolute inset-0 flex items-center justify-center">
-                <motion.svg
-                  className="h-12 w-12 text-primary/40"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  whileHover={{ scale: 1.2, rotate: 5 }}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1}
-                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                  />
-                </motion.svg>
-              </div>
+              <img
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover transition-all duration-500 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300" />
               <motion.div
-                className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4"
+                className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent p-4"
                 initial={{ y: 20, opacity: 0 }}
                 whileHover={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.2 }}
               >
-                <span className="text-white text-sm font-medium">
+                <span className="text-white text-sm font-medium drop-shadow-lg">
                   {item.label}
                 </span>
               </motion.div>
