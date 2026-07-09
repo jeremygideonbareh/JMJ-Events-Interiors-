@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 
@@ -10,7 +10,7 @@ const containerVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.15,
-      delayChildren: 0.2,
+      delayChildren: 0.3,
     },
   },
 };
@@ -24,21 +24,55 @@ const itemVariants = {
   },
 };
 
+const heroImages = [
+  "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1920&h=1080&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&h=1080&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1519741497674-611481863540?w=1920&h=1080&fit=crop&auto=format",
+];
+
 export default function Hero() {
-  const [bgLoaded, setBgLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [currentImg, setCurrentImg] = useState(0);
+  const [error, setError] = useState(false);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    heroImages.forEach((src, i) => {
+      const img = new Image();
+      img.onload = () => {
+        if (i === 0) setLoaded(true);
+      };
+      img.onerror = () => {
+        if (i === 0) setError(true);
+      };
+      img.src = src;
+    });
+
+    const fallback = setTimeout(() => setLoaded(true), 5000);
+    timers.push(fallback);
+
+    intervalRef.current = setInterval(() => {
+      setCurrentImg((prev) => (prev + 1) % heroImages.length);
+    }, 6000);
+
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+      timers.forEach(clearTimeout);
+    };
+  }, []);
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 bg-zinc-950">
         <AnimatePresence>
-          {!bgLoaded && (
+          {!loaded && !error && (
             <motion.div
               className="absolute inset-0 bg-zinc-900"
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.8 }}
             >
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#1a1a1a_0%,_#2a2418_50%,_#1a1a1a_100%)]" />
-              <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="space-y-4 w-64">
                   <div className="h-4 w-48 mx-auto rounded-full bg-zinc-800 animate-pulse" />
@@ -50,18 +84,34 @@ export default function Hero() {
           )}
         </AnimatePresence>
 
-        <motion.img
-          src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1920&h=1080&fit=crop&auto=format"
-          alt="Cinematic event setup with draped fabric and warm lighting"
-          className="absolute inset-0 h-full w-full object-cover"
-          initial={{ opacity: 0, scale: 1.1 }}
-          animate={{
-            opacity: bgLoaded ? 0.6 : 0,
-            scale: bgLoaded ? 1 : 1.1,
-          }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          onLoad={() => setBgLoaded(true)}
-        />
+        {heroImages.map((src, i) => (
+          <motion.img
+            key={src}
+            src={src}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{
+              opacity: loaded && currentImg === i ? 0.55 : 0,
+              scale: loaded && currentImg === i ? 1 : 1.1,
+            }}
+            transition={{ duration: 1.5, ease: "easeOut" }}
+          />
+        ))}
+
+        <div className="absolute bottom-32 right-8 z-10 flex gap-2">
+          {heroImages.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrentImg(i)}
+              className={`h-1.5 rounded-full transition-all duration-500 ${
+                currentImg === i
+                  ? "w-8 bg-primary"
+                  : "w-1.5 bg-white/40 hover:bg-white/60"
+              }`}
+            />
+          ))}
+        </div>
       </div>
 
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/70" />
@@ -70,7 +120,7 @@ export default function Hero() {
         className="relative z-10 px-6 text-center max-w-5xl mx-auto"
         variants={containerVariants}
         initial="hidden"
-        animate={bgLoaded ? "visible" : "hidden"}
+        animate={loaded || error ? "visible" : "hidden"}
       >
         <motion.div
           variants={itemVariants}
@@ -117,7 +167,10 @@ export default function Hero() {
           <motion.a
             href="#contact"
             className="inline-flex h-12 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur-sm px-8 text-sm font-medium text-white"
-            whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.2)" }}
+            whileHover={{
+              scale: 1.05,
+              backgroundColor: "rgba(255,255,255,0.2)",
+            }}
             whileTap={{ scale: 0.98 }}
           >
             Get a Quote

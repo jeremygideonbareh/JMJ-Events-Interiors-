@@ -1,7 +1,7 @@
 import Hero from "@/components/hero";
 import About from "@/components/about";
 import Services from "@/components/services";
-import Gallery from "@/components/gallery";
+import ArtGallery from "@/components/art-gallery";
 import Testimonials from "@/components/testimonials";
 import Contact from "@/components/contact";
 import Footer from "@/components/footer";
@@ -12,7 +12,7 @@ export default function Home() {
       <Hero />
       <About />
       <Services />
-      <Gallery />
+      <ArtGallery />
       <Testimonials />
       <Contact />
       <Footer />
