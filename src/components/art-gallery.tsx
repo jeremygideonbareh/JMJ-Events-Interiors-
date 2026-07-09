@@ -23,7 +23,7 @@ const artworks = [
     span: "",
   },
   {
-    src: "https://images.unsplash.com/photo-1519741497674-611481863540?w=700&h=500&fit=crop&auto=format",
+    src: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=700&h=500&fit=crop&auto=format",
     alt: "Grand wedding reception",
     label: "Wedding Reception",
     span: "col-span-1 md:col-span-2",
@@ -53,7 +53,7 @@ const artworks = [
     span: "",
   },
   {
-    src: "https://images.unsplash.com/photo-1616137466211-f2f5e80a7d28?w=900&h=700&fit=crop&auto=format",
+    src: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=900&h=700&fit=crop&auto=format",
     alt: "Luxury interior finishes",
     label: "Premium Finishes",
     span: "col-span-1 md:col-span-2",

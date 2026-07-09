@@ -27,7 +27,7 @@ const itemVariants = {
 const heroImages = [
   "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1920&h=1080&fit=crop&auto=format",
   "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&h=1080&fit=crop&auto=format",
-  "https://images.unsplash.com/photo-1519741497674-611481863540?w=1920&h=1080&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1920&h=1080&fit=crop&auto=format",
 ];
 
 export default function Hero() {
